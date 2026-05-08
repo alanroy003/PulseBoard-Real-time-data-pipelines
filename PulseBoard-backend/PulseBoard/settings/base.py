@@ -50,6 +50,8 @@ INSTALLED_APPS = [
     'django_filters',
     'django_celery_beat',
     'django_celery_results',
+    'drf_spectacular',
+    'drf_spectacular_sidecar',
 
 
     'apps.accounts',
@@ -159,6 +161,7 @@ REST_FRAMEWORK = {
         'rest_framework_simplejwt.authentication.JWTAuthentication',
     ],
     'DEFAULT_PERMISSION_CLASSES': ['rest_framework.permissions.AllowAny'],
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
 }
 
 # API Configurations
@@ -170,4 +173,15 @@ CELERY_BEAT_SCHEDULE = {
         'task': 'pipeline.fetch_crypto_prices',
         'schedule': crontab(minute='*/15'),
     },
+}
+
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'PulseBoard API',
+    'DESCRIPTION': 'Real-time data pipeline for Crypto and Weather monitoring',
+    'VERSION': '1.0.0',
+    'SERVE_INCLUDE_SCHEMA': False,
+    # This makes the UI look great
+    'SWAGGER_UI_DIST': 'SIDECAR',  
+    'SWAGGER_UI_FAVICON_HREF': 'SIDECAR',
+    'REDOC_DIST': 'SIDECAR',
 }
