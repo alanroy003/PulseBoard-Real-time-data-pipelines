@@ -1,1 +1,4 @@
 PluseBoard-backend/venv/
+PluseBoard-backend/.env
+PluseBoard-backend/__pycache__/
+PluseBoard-backend/db.sqlite3
