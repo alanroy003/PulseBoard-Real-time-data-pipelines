@@ -1,3 +1,8 @@
+# apps/market_data/admin.py
+
 from django.contrib import admin
 
-# Register your models here.
+
+from .models import CoinMetadata, CryptoPrice
+admin.site.register(CoinMetadata)
+admin.site.register(CryptoPrice)
