@@ -160,3 +160,14 @@ REST_FRAMEWORK = {
     ],
     'DEFAULT_PERMISSION_CLASSES': ['rest_framework.permissions.AllowAny'],
 }
+
+# API Configurations
+COINGECKO_BASE_URL = config('COINGECKO_BASE_URL', default='https://api.coingecko.com/api/v3')
+
+
+CELERY_BEAT_SCHEDULE = {
+    'fetch-crypto-15min': {
+        'task': 'pipeline.fetch_crypto_prices',
+        'schedule': crontab(minute='*/15'),
+    },
+}
