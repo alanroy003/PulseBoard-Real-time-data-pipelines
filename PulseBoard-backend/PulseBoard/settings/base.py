@@ -57,8 +57,9 @@ INSTALLED_APPS = [
     'apps.accounts',
     'apps.pipeline',
     'apps.market_data',
-    'apps.weather_data',
     'apps.analytics',
+    'apps.news',
+    'apps.whales',
 
 
 ]
@@ -177,7 +178,7 @@ CELERY_BEAT_SCHEDULE = {
 
 SPECTACULAR_SETTINGS = {
     'TITLE': 'PulseBoard API',
-    'DESCRIPTION': 'Real-time data pipeline for Crypto and Weather monitoring',
+    'DESCRIPTION': 'Real-time data pipeline for Crypto monitoring',
     'VERSION': '1.0.0',
     'SERVE_INCLUDE_SCHEMA': False,
     # This makes the UI look great
