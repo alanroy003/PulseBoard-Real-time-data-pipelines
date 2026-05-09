@@ -1,3 +1,5 @@
+
+
 """
 Django settings for PulseBoard project.
 
@@ -13,17 +15,21 @@ https://docs.djangoproject.com/en/5.0/ref/settings/
 from pathlib import Path 
 from decouple import config
 from celery.schedules import crontab
+# import environ
 
+
+# env = environ.Env()
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
  
+# environ.Env.read_env(env_file=str(BASE_DIR / '.env'))
+
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
 
 SECRET_KEY = config('SECRET_KEY')
@@ -174,6 +180,10 @@ CELERY_BEAT_SCHEDULE = {
         'task': 'pipeline.fetch_crypto_prices',
         'schedule': crontab(minute='*/15'),
     },
+    'fetch-news-30min': {
+    'task': 'pipeline.fetch_news',
+    'schedule': crontab(minute='*/30'),
+},
 }
 
 SPECTACULAR_SETTINGS = {
@@ -186,3 +196,7 @@ SPECTACULAR_SETTINGS = {
     'SWAGGER_UI_FAVICON_HREF': 'SIDECAR',
     'REDOC_DIST': 'SIDECAR',
 }
+
+
+CRYPTOCOMPARE_API_KEY = config('CRYPTOCOMPARE_API_KEY', default='')
+CRYPTOCOMPARE_BASE_URL = config('CRYPTOCOMPARE_BASE_URL', default='https://min-api.cryptocompare.com')

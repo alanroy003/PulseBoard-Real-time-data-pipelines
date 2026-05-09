@@ -16,3 +16,19 @@ def fetch_crypto_prices():
         log.completed_at = timezone.now()
         log.save()
     return log.records_saved
+
+
+
+@shared_task(name='pipeline.fetch_news')
+def fetch_news():
+    from apps.pipeline.fetchers.news import fetch_news as _fetch
+    log = FetchLog.objects.create(source_name='cryptocompare-news')
+    try:
+        log.records_saved = _fetch()
+        log.status = 'success'
+    except Exception as e:
+        log.error_message = str(e)
+    finally:
+        log.completed_at = timezone.now()
+        log.save()
+    return log.records_saved
