@@ -21,6 +21,8 @@ from drf_spectacular.views import SpectacularAPIView, SpectacularRedocView, Spec
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/crypto/', include('apps.market_data.urls')),
+    path('api/news/', include('apps.news.urls')),
+
 
 
 
