@@ -32,3 +32,23 @@ def fetch_news():
         log.completed_at = timezone.now()
         log.save()
     return log.records_saved
+
+
+@shared_task(name='pipeline.fetch_whale_transactions')
+def fetch_whale_transactions_task():
+    from apps.pipeline.fetchers.whales import fetch_whale_transactions as _fetch
+    from apps.pipeline.models import FetchLog
+    from django.utils import timezone
+    
+    log = FetchLog.objects.create(source_name='cmc-dex')
+    try:
+        # Fetch for all managed coins/networks
+        log.records_saved = _fetch()
+        log.status = 'success'
+    except Exception as e:
+        log.error_message = str(e)
+        log.status = 'error'
+    finally:
+        log.completed_at = timezone.now()
+        log.save()
+    return log.records_saved

@@ -183,8 +183,19 @@ CELERY_BEAT_SCHEDULE = {
     'fetch-news-30min': {
     'task': 'pipeline.fetch_news',
     'schedule': crontab(minute='*/30'),
-},
+    },
+
+    'fetch-whales-10min': {
+    'task': 'pipeline.fetch_whale_transactions',
+    'schedule': crontab(minute='*/10'),
+    },
+
+    'daily-summary-midnight': {
+        'task': 'pipeline.generate_daily_summaries',
+        'schedule': crontab(hour=0, minute=5),
+    },
 }
+
 
 SPECTACULAR_SETTINGS = {
     'TITLE': 'PulseBoard API',
@@ -200,3 +211,8 @@ SPECTACULAR_SETTINGS = {
 
 CRYPTOCOMPARE_API_KEY = config('CRYPTOCOMPARE_API_KEY', default='')
 CRYPTOCOMPARE_BASE_URL = config('CRYPTOCOMPARE_BASE_URL', default='https://min-api.cryptocompare.com')
+
+
+CMC_API_KEY = config('CMC_API_KEY', default='')
+CMC_BASE_URL = config('CMC_BASE_URL', default='https://pro-api.coinmarketcap.com')
+CMC_WHALE_MIN_USD = config('CMC_WHALE_MIN_USD', default=50000, cast=int)
