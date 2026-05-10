@@ -22,6 +22,8 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/crypto/', include('apps.market_data.urls')),
     path('api/news/', include('apps.news.urls')),
+    path('api/whales/', include('apps.whales.urls')),
+
 
 
 
