@@ -58,6 +58,7 @@ INSTALLED_APPS = [
     'django_celery_results',
     'drf_spectacular',
     'drf_spectacular_sidecar',
+    'apps.forum',
 
 
     'apps.accounts',

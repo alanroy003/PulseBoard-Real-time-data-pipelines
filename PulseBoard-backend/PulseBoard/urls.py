@@ -23,6 +23,9 @@ urlpatterns = [
     path('api/crypto/', include('apps.market_data.urls')),
     path('api/news/', include('apps.news.urls')),
     path('api/whales/', include('apps.whales.urls')),
+    path('api/analytics/', include('apps.analytics.urls')),
+    path('api/forum/', include('apps.forum.urls')),
+
 
 
 
