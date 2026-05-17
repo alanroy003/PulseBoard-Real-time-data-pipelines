@@ -14,17 +14,21 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+
+# PulseBoard-backend/PulseBoard/urls.py
 from django.contrib import admin
 from django.urls import path,  include
 from drf_spectacular.views import SpectacularAPIView, SpectacularRedocView, SpectacularSwaggerView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('api/', include('apps.accounts.urls')),
     path('api/crypto/', include('apps.market_data.urls')),
     path('api/news/', include('apps.news.urls')),
     path('api/whales/', include('apps.whales.urls')),
     path('api/analytics/', include('apps.analytics.urls')),
     path('api/forum/', include('apps.forum.urls')),
+    path('api/pipeline/', include('apps.pipeline.urls')),
 
 
 

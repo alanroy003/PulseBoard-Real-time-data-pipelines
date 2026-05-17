@@ -15,7 +15,9 @@ https://docs.djangoproject.com/en/5.0/ref/settings/
 from pathlib import Path 
 from decouple import config
 from celery.schedules import crontab
+from datetime import timedelta
 # import environ
+
 
 
 # env = environ.Env()
@@ -58,7 +60,9 @@ INSTALLED_APPS = [
     'django_celery_results',
     'drf_spectacular',
     'drf_spectacular_sidecar',
-    'apps.forum',
+    'social_django', 
+    'rest_framework_simplejwt.token_blacklist',
+
 
 
     'apps.accounts',
@@ -67,12 +71,16 @@ INSTALLED_APPS = [
     'apps.analytics',
     'apps.news',
     'apps.whales',
+    'apps.forum',
+
 
 
 ]
 
 MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -161,6 +169,41 @@ CELERY_RESULT_BACKEND = 'django-db'
 CELERY_BEAT_SCHEDULER = 'django_celery_beat.schedulers:DatabaseScheduler'
 CELERY_TIMEZONE       = 'UTC'
 
+SIMPLE_JWT = {
+    'ACCESS_TOKEN_LIFETIME':  timedelta(minutes=60),
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=7),
+    'ROTATE_REFRESH_TOKENS':  True,       # every refresh gives a new refresh token
+    'BLACKLIST_AFTER_ROTATION': True,
+    'AUTH_HEADER_TYPES': ('Bearer',),
+}
+
+
+GOOGLE_CLIENT_ID   = config('GOOGLE_CLIENT_ID',     default='')
+GOOGLE_CLIENT_SECRET = config('GOOGLE_CLIENT_SECRET', default='')
+GOOGLE_CLIENT_SCOPE  = [
+    'https://www.googleapis.com/auth/userinfo.email',
+    'https://www.googleapis.com/auth/userinfo.profile',
+]
+GOOGLE_REDIRECT_URI  = config('GOOGLE_REDIRECT_URI',
+                            default='http://localhost:5173/auth/google/callback')
+
+
+SOCIAL_AUTH_PIPELINE = (
+    'social_core.pipeline.social_auth.social_details',
+    'social_core.pipeline.social_auth.social_uid',
+    'social_core.pipeline.social_auth.auth_allowed',
+    'social_core.pipeline.social_auth.social_user',
+    'social_core.pipeline.user.get_username',
+    'social_core.pipeline.user.create_user',
+    'social_core.pipeline.social_auth.associate_user',
+    'social_core.pipeline.social_auth.load_extra_data',
+    'social_core.pipeline.user.user_details',
+)
+AUTHENTICATION_BACKENDS = [
+    'social_core.backends.google.GoogleOAuth2',
+    'django.contrib.auth.backends.ModelBackend',
+]
+
 REST_FRAMEWORK = {
     'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
     'PAGE_SIZE': 96,
@@ -171,6 +214,11 @@ REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': ['rest_framework.permissions.AllowAny'],
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
 }
+
+
+
+
+
 
 # API Configurations
 COINGECKO_BASE_URL = config('COINGECKO_BASE_URL', default='https://api.coingecko.com/api/v3')
