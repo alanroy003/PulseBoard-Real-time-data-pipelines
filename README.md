@@ -14,7 +14,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-3-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 
-[**Live Demo**](https://pulseboard.vercel.app) · [**API Docs**](https://your-backend.up.railway.app/api/) · [**Report Bug**](https://github.com/alanroy003/PulseBoard-Real-time-data-pipelines/issues)
+[**Live Demo**](#) · [**API Docs**](#) · [**Report Bug**](https://github.com/alanroy003/PulseBoard-Real-time-data-pipelines/issues)
 
 </div>
 
