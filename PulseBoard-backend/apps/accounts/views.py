@@ -163,7 +163,7 @@ class GoogleAuthView(APIView):
             # Store Google avatar URL in profile
             avatar = g.get('picture', '')
             if avatar:
-                UserProfile.objects.filter(user=user).update(
+                de(
                     avatar_url=avatar
                 )
             created = True

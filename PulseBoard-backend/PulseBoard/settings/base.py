@@ -72,6 +72,11 @@ INSTALLED_APPS = [
     'apps.news',
     'apps.whales',
     'apps.forum',
+    'apps.portfolio',
+    'apps.alerts',
+    'apps.ai_summary',
+
+
 
 
 
@@ -243,6 +248,11 @@ CELERY_BEAT_SCHEDULE = {
         'task': 'pipeline.generate_daily_summaries',
         'schedule': crontab(hour=0, minute=5),
     },
+
+    'ai-market-summary-nightly': {
+    'task': 'pipeline.generate_ai_market_summary',
+    'schedule': crontab(hour=0, minute=30),  # 30 min after daily summaries
+    },
 }
 
 
@@ -265,3 +275,20 @@ CRYPTOCOMPARE_BASE_URL = config('CRYPTOCOMPARE_BASE_URL', default='https://min-a
 CMC_API_KEY = config('CMC_API_KEY', default='')
 CMC_BASE_URL = config('CMC_BASE_URL', default='https://pro-api.coinmarketcap.com')
 CMC_WHALE_MIN_USD = config('CMC_WHALE_MIN_USD', default=50000, cast=int)
+
+
+# PulseBoard/settings/base.py — append:
+EMAIL_BACKEND   = 'django.core.mail.backends.console.EmailBackend'
+EMAIL_HOST      = env('EMAIL_HOST',      default='smtp.sendgrid.net')
+EMAIL_PORT      = int(env('EMAIL_PORT',  default='587'))
+EMAIL_USE_TLS   = True
+EMAIL_HOST_USER = env('EMAIL_HOST_USER', default='apikey')
+EMAIL_HOST_PASSWORD = env('EMAIL_HOST_PASSWORD', default='')
+DEFAULT_FROM_EMAIL  = env('DEFAULT_FROM_EMAIL',default='alerts@pulseboard.app')
+
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+
+ANTHROPIC_API_KEY = env('ANTHROPIC_API_KEY', default='')
+
+

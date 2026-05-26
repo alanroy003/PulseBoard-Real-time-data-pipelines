@@ -29,6 +29,12 @@ urlpatterns = [
     path('api/analytics/', include('apps.analytics.urls')),
     path('api/forum/', include('apps.forum.urls')),
     path('api/pipeline/', include('apps.pipeline.urls')),
+    # path('api/portfolio/', include('apps.portfolio.urls')),
+    # path('api/alerts/', include('apps.alerts.urls')),
+    # path('api/ai-summary/', include('apps.ai_summary.urls')),
+
+
+
 
 
 
